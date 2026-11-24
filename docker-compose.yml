@@ -1,0 +1,70 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - .:/var/www/html
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - "8202:3306"
+    environment:
+      MYSQL_DATABASE: eshop
+      MYSQL_USER: eshop
+      MYSQL_PASSWORD: eshop
+      MYSQL_ROOT_PASSWORD: eshop
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ueshop", "-peshop"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Пример запуска харнеса. Модель уже лежит в томе ollama-qwen.
+  # Сначала останови отдельный контейнер, он занимает 11434:
+  #   docker stop ollama-qwen
+  #   docker compose --profile harness up -d ollama
+  #   docker compose --profile harness run --rm harness
+  ollama:
+    profiles: ["harness"]
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  harness:
+    profiles: ["harness"]
+    build:
+      context: ../qwen-harness
+      dockerfile: Dockerfile
+    depends_on:
+      - ollama
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      OLLAMA_MODEL: qwen2.5-coder:7b
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+
+volumes:
+  mysql-data:
+  ollama:
+    external: true
+    name: ollama-qwen
