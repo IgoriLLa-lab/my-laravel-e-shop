@@ -1,0 +1,12 @@
+{
+  "name": "e-shop",
+  "owner": { "name": "E-Shop" },
+  "description": "Плагины Claude Code для интернет-магазина",
+  "plugins": [
+    {
+      "name": "catalog-docs",
+      "source": "./plugins/catalog-docs",
+      "description": "Документация каталога: чтение товаров через MCP и файл docs/catalog.md"
+    }
+  ]
+}

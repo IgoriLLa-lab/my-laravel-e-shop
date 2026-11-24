@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "mcp__plugin_catalog-docs_catalog__list_categories",
+      "mcp__plugin_catalog-docs_catalog__list_products",
+      "mcp__plugin_catalog-docs_catalog__get_product",
+      "Write(/docs/catalog.md)",
+      "Edit(/docs/catalog.md)"
+    ]
+  },
+  "enabledPlugins": {
+    "catalog-docs@e-shop": true
+  },
+  "extraKnownMarketplaces": {
+    "e-shop": {
+      "source": {
+        "source": "directory",
+        "path": "."
+      }
+    }
+  }
+}
