@@ -1,0 +1,6 @@
+{
+  "name": "catalog-docs",
+  "version": "1.0.0",
+  "description": "Документация каталога магазина: категории и товары через MCP, файл docs/catalog.md",
+  "author": { "name": "E-Shop" }
+}
