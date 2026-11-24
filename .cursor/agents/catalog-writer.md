@@ -1,0 +1,1 @@
+../../plugins/catalog-docs/agents/catalog-writer.md
