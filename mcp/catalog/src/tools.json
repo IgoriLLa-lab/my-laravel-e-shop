@@ -1,0 +1,28 @@
+[
+    {
+        "name": "list_categories",
+        "description": "Возвращает категории каталога: id, name, code.",
+        "inputSchema": {"type": "object"}
+    },
+    {
+        "name": "list_products",
+        "description": "Возвращает товары: id, name, code, price, count, category_id и флаги new, hit, recommended. Необязательный category_id оставляет одну категорию.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "category_id": {"type": "integer", "description": "Если передан — только товары этой категории"}
+            }
+        }
+    },
+    {
+        "name": "get_product",
+        "description": "Возвращает один товар по id: поля списка плюс description и category_name.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "integer", "description": "id товара"}
+            },
+            "required": ["id"]
+        }
+    }
+]
